@@ -317,6 +317,8 @@ dialog.modal::backdrop{background:rgba(78,63,51,.45);backdrop-filter:blur(4px)}
 .cert{background:var(--ivory);padding:24px;display:flex;gap:16px;align-items:flex-start}
 .cert .badge{width:46px;height:46px;flex:none;border-radius:14px;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold)}
 .cert .badge svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cert .badge.has-logo{background:transparent}
+.cert .badge img{display:block;width:100%;height:100%;object-fit:contain}
 .cert h3{font-family:var(--font-jp);font-size:1rem;font-weight:500;line-height:1.4}
 .cert p{font-size:.85rem;color:var(--brown-soft);margin-top:4px}
 .cert.soon{border:1.5px dashed var(--sand-deep);background:transparent;box-shadow:none;align-items:center;justify-content:center;color:var(--brown-soft);font-size:.9rem}
@@ -904,8 +906,8 @@ const SKILLS = [
 // 資格が増えたら、この配列に1行足すだけでカードが増えます。
 const CERTS = [
   { name: "Microsoft Office Specialist Excel Expert", note: "2021年8月" },
-  { name: "生成AIパスポート", note: "2025年7月" },
-  { name: "G検定", note: "2026年9月" },
+  { name: "生成AIパスポート", note: "2025年7月", logo: "assets/image/badge-generative-ai-passport.png" },
+  { name: "G検定", note: "2026年9月", logo: "assets/image/badge-jdla-g-test.png" },
   { name: "AIエージェント・ストラテジスト", note: "2026年11月" }
 ];
 
@@ -1128,7 +1130,7 @@ document.getElementById("toolsCard").innerHTML = SKILLS.filter(g => g.items && g
 document.getElementById("certGrid").innerHTML =
   CERTS.filter(c => !c.hidden).map((c, i) => `
     <div class="card cert reveal" data-delay="${(i % 3) + 1}">
-      <div class="badge">${ICONS.cert}</div>
+      <div class="badge${c.logo ? " has-logo" : ""}">${c.logo ? `<img src="${esc(c.logo)}" alt="" width="46" height="46">` : ICONS.cert}</div>
       <div><h3>${esc(c.name)}</h3>${c.note ? `<p>${esc(c.note)}</p>` : ""}</div>
     </div>`).join("") +
   (SHOW.certPlaceholder ? `<div class="card cert soon reveal" data-delay="3">今後、取得した資格をここに追加</div>` : "");
